@@ -95,6 +95,13 @@ async function addRowWithInterviewData(formData) {
     });
   }
 
+  if (columnMap["BehavioralAnswersHM"] && formData.behavioralAnswersHM) {
+    cells.push({
+      columnId: columnMap["BehavioralAnswersHM"],
+      value: JSON.stringify(formData.behavioralAnswersHM),
+    });
+  }
+
   const newRow = { toTop: true, cells };
   const addedRows = await smartsheetClient.sheets.addRows({ sheetId: SHEET_ID, body: [newRow] });
 
@@ -139,6 +146,12 @@ async function updateRowWithInterviewData(rowId, formData) {
     });
   }
 
+  if (columnMap["BehavioralAnswersHM"] && formData.behavioralAnswersHM) {
+    cells.push({
+      columnId: columnMap["BehavioralAnswersHM"],
+      value: JSON.stringify(formData.behavioralAnswersHM),
+    });
+  }
   const updateRequest = {
     id: Number(rowId),
     cells,
@@ -182,6 +195,7 @@ async function getInterviewById(rowId) {
     hiringManagerRecommendation: getCellValue("HiringManagerRecommendation"),
     competencies: safeJSONParse(getCellValue("Competencies")),
     behavioralAnswers: safeJSONParse(getCellValue("BehavioralAnswers")),
+    behavioralAnswersHM: safeJSONParse(getCellValue("BehavioralAnswersHM")),
     strengthsHM: getCellValue("StrengthsHM"),
     improvementAreasHM: getCellValue("ImprovementAreasHM"),
     overallCommentsHM: getCellValue("OverallCommentsHM"),
